@@ -38,3 +38,14 @@ plt.show()
 df["Wind Direction (°)"].plot.hist(bins=36, figsize=(10, 6), title="Розподіл напрямку вітру", xlabel="Wind Direction (°)", ylabel="Частота")
 plt.show()
 
+df["Month"] = df["Date/Time"].dt.month
+df["Hour"] = df["Date/Time"].dt.hour
+
+df["Loss_kW"] = df["Theoretical_Power_Curve (KWh)"] - df["LV ActivePower (kW)"]
+
+df["Is_Anomalous"] = (
+    (df["LV ActivePower (kW)"] == 0) &
+    (df["Theoretical_Power_Curve (KWh)"] > 500)
+).astype(int)
+
+df.to_csv("wind_turbine_clean.csv", index=False)
