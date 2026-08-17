@@ -1,7 +1,5 @@
-import pandas as pd
-import matplotlib
 import matplotlib.pyplot as plt
-import seaborn as sns
+import pandas as pd
 
 df = pd.read_csv("T1.csv")
 #print(df.head(10).to_string())
